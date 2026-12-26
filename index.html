@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이기창 ♥ 강정윤 결혼합니다</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="2027년 5월 29일 토요일 오후 2시 · 하우스오브더라움 아마리스홀">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이기창 ♥ 강정윤 결혼합니다">
+<meta property="og:description" content="2027년 5월 29일 토요일 오후 2시 · 하우스오브더라움 아마리스홀">
+<meta property="og:url" content="https://fkfk5556-art.github.io/wedding-invitation/">
+<meta property="og:image" content="https://fkfk5556-art.github.io/wedding-invitation/photos/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이기창 ♥ 강정윤 결혼합니다">
+<meta name="twitter:description" content="2027년 5월 29일 토요일 오후 2시 · 하우스오브더라움 아마리스홀">
+<meta name="twitter:image" content="https://fkfk5556-art.github.io/wedding-invitation/photos/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hahmlet:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+  Chosen object: sunlit linen editorial wedding lookbook (2026 modern magazine invitation)
+  with a full-screen cinematic Ken Burns photo intro opening overlay.
+  Ground: warm linen sand (#F7F3EC), subtle alabaster (#FCFBF8), deep botanical sage (#4F6347),
+  warm muted brass (#A2875A), espresso ink (#26221E).
+  Spelling: Kichang & Jeongyun. 17 photos total. Original instrumental BGM (bgm.mp3).
+*/
+
+:root {
+  --bg: #F7F3EC;
+  --surface: #FCFBF8;
+  --sage: #4F6347;
+  --brass: #A2875A;
+  --ink: #26221E;
+  --muted: #70685D;
+  --line: #E0D7C9;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ECE6DC;
+  color: var(--ink);
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.72;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.intro-lock {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.folio {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 64px rgba(38, 34, 30, 0.10);
+}
+
+/* ---------- Cinematic Opening Intro ---------- */
+.intro {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 1100;
+  background: #1C1916;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 1.4s cubic-bezier(0.37, 0, 0.63, 1);
+}
+.intro.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(0.37, 0, 0.63, 1);
+  pointer-events: none;
+  will-change: opacity;
+}
+.intro-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+.intro-slide.leaving {
+  opacity: 0;
+  z-index: 0;
+}
+.intro-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  transform: scale(1.02);
+  will-change: transform;
+}
+.intro-slide.active img,
+.intro-slide.leaving img {
+  animation: kenBurns 5.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes kenBurns {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.09) translate3d(0, -1.2%, 0); }
+}
+.intro-slide.wide-focus img {
+  object-position: center center;
+}
+.intro-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(28, 25, 22, 0.40) 0%, rgba(28, 25, 22, 0) 26%),
+    linear-gradient(0deg, rgba(28, 25, 22, 0.72) 0%, rgba(28, 25, 22, 0.24) 36%, rgba(28, 25, 22, 0) 64%);
+  pointer-events: none;
+}
+.intro-top {
+  position: absolute;
+  top: calc(22px + env(safe-area-inset-top));
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+.intro-date {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  color: rgba(252, 251, 248, 0.92);
+  margin: 0;
+}
+.intro-skip {
+  appearance: none;
+  border: 1px solid rgba(252, 251, 248, 0.55);
+  background: rgba(28, 25, 22, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FCFBF8;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.intro-caption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: calc(56px + env(safe-area-inset-bottom));
+  text-align: center;
+  color: #FCFBF8;
+  z-index: 2;
+  pointer-events: none;
+}
+.intro-line-en {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  color: rgba(247, 243, 236, 0.95);
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.37, 0, 0.63, 1);
+}
+.intro-line-ko {
+  font-family: "Hahmlet", serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: rgba(252, 251, 248, 0.86);
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.37, 0, 0.63, 1);
+}
+.intro-caption.fading .intro-line-en,
+.intro-caption.fading .intro-line-ko {
+  opacity: 0;
+}
+.intro-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  height: 2px;
+  background: rgba(252, 251, 248, 0.28);
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 2;
+}
+.intro-bar {
+  height: 100%;
+  width: 0%;
+  background: #FCFBF8;
+  transition: width 0.25s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-slide img { transform: none !important; transition: none !important; }
+  .intro-slide { transition: none !important; }
+}
+
+/* ---------- Floating Music Toggle Pill ---------- */
+.music-pill {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  right: max(16px, calc((100vw - 480px) / 2 + 16px));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(38, 34, 30, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FCFBF8;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.music-pill:active { transform: scale(0.95); }
+.music-pill.playing {
+  background: rgba(79, 99, 71, 0.86);
+  border-color: rgba(252, 251, 248, 0.5);
+}
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: #FCFBF8;
+  border-radius: 2px;
+}
+.music-pill.playing .eq i:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+.music-pill.playing .eq i:nth-child(2) { animation: eq 0.7s ease-in-out 0.15s infinite; }
+.music-pill.playing .eq i:nth-child(3) { animation: eq 1.05s ease-in-out 0.3s infinite; }
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-pill.playing .eq i { animation: none; height: 9px; }
+}
+
+/* ---------- Full-Bleed Editorial Hero ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 92svh;
+  min-height: 620px;
+  max-height: 820px;
+  overflow: hidden;
+  background: #2C2925;
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  cursor: pointer;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(38, 34, 30, 0.28) 0%, rgba(38, 34, 30, 0) 26%),
+    linear-gradient(0deg, rgba(38, 34, 30, 0.72) 0%, rgba(38, 34, 30, 0.28) 28%, rgba(38, 34, 30, 0) 56%);
+  pointer-events: none;
+}
+.hero-top-date {
+  position: absolute;
+  top: calc(22px + env(safe-area-inset-top));
+  left: 22px;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: rgba(252, 251, 248, 0.94);
+  margin: 0;
+  pointer-events: none;
+}
+.hero-copy {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 36px;
+  color: #FCFBF8;
+  text-align: left;
+  pointer-events: none;
+}
+.hero-tagline {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(247, 243, 236, 0.88);
+  margin: 0 0 8px;
+  letter-spacing: 0.03em;
+}
+.hero-names {
+  font-family: "Hahmlet", serif;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+.hero-names .sep {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 24px;
+  margin: 0 8px;
+  color: #E3CFA8;
+}
+.hero-meta {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(252, 251, 248, 0.9);
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+section.band {
+  padding: 64px 26px;
+  text-align: center;
+}
+section.band.surface {
+  background: var(--surface);
+}
+.hairline {
+  width: 32px;
+  height: 1px;
+  background: var(--brass);
+  margin: 0 auto 24px;
+  opacity: 0.7;
+}
+.heading {
+  font-family: "Hahmlet", serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  margin: 0 0 10px;
+}
+.heading-en {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--sage);
+  margin: 0 0 26px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Greeting ---------- */
+.greeting {
+  font-family: "Hahmlet", serif;
+  font-size: 15.5px;
+  line-height: 2.2;
+  color: var(--ink);
+  margin: 0 auto 40px;
+  max-width: 336px;
+  word-break: keep-all;
+}
+.family {
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.fam-row {
+  font-family: "Hahmlet", serif;
+  font-size: 15px;
+  color: var(--muted);
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fam-row .rel {
+  font-size: 12.5px;
+  color: var(--brass);
+}
+.fam-row .who {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+.go {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 1px;
+}
+
+/* ---------- Minimal Calendar & Countdown ---------- */
+.date-big {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 32px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.date-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+.cal {
+  max-width: 328px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px 2px;
+  padding: 20px 6px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cal span {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+}
+.cal .dow { font-size: 11.5px; color: var(--muted); height: 28px; }
+.cal .sun { color: #A65E51; }
+.cal .sat { color: var(--sage); }
+.cal .hit {
+  background: var(--sage);
+  color: #FCFBF8;
+  border-radius: 50%;
+  font-weight: 600;
+  width: 36px;
+  margin: 0 auto;
+}
+.dday-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 8px;
+}
+.dday-cell {
+  text-align: center;
+  min-width: 44px;
+}
+.dday-num {
+  display: block;
+  font-family: "Bodoni Moda", "Pretendard", serif;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--sage);
+}
+.dday-lbl {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.dday-colon {
+  font-family: "Bodoni Moda", serif;
+  font-size: 20px;
+  color: var(--brass);
+  transform: translateY(-10px);
+}
+.dday-caption {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.dday-caption strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Editorial Lookbook Gallery ---------- */
+.gallery-wrap {
+  padding: 64px 20px;
+  background: var(--surface);
+  text-align: center;
+}
+.g-feature {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.g-wide {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.g-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.g-pair img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 4px;
+  display: block;
+  cursor: pointer;
+}
+.strip-outer {
+  min-width: 0;
+  margin: 18px -20px 0;
+  padding: 0 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  display: flex;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.strip-outer::-webkit-scrollbar { display: none; }
+.strip-card {
+  flex: 0 0 68%;
+  scroll-snap-align: center;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.strip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.strip-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* ---------- Venue & Map ---------- */
+.venue-title {
+  font-family: "Hahmlet", serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.venue-addr {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 22px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.map-box {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #ECE6DC;
+  margin-bottom: 12px;
+}
+.map-frame {
+  width: 100%;
+  height: 240px;
+  border: 0;
+  display: block;
+}
+.map-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.link-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  min-height: 44px;
+  border-radius: 4px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.link-btn:active { background: rgba(79, 99, 71, 0.08); }
+
+.way-list {
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.way-row {
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.way-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage);
+}
+.way-val {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+.way-val a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Accounts (Modern Hairline Drawers) ---------- */
+.acc-list {
+  max-width: 390px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.acc-row {
+  border-bottom: 1px solid var(--line);
+}
+.acc-head {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Pretendard", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+.acc-plus {
+  font-size: 19px;
+  font-weight: 300;
+  color: var(--brass);
+  transition: transform 0.2s ease;
+}
+.acc-row.open .acc-plus { transform: rotate(45deg); }
+.acc-panel {
+  display: none;
+  padding: 2px 4px 20px;
+}
+.acc-row.open .acc-panel { display: block; }
+.bank-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.bank-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  user-select: text;
+  -webkit-user-select: text;
+  font-variant-numeric: tabular-nums;
+}
+.bank-text span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.copy-pill {
+  appearance: none;
+  border: 1px solid var(--sage);
+  background: var(--sage);
+  color: #FCFBF8;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.copy-pill:active { opacity: 0.85; }
+
+/* ---------- Footer ---------- */
+footer.end {
+  padding: 58px 24px calc(52px + env(safe-area-inset-bottom));
+  text-align: center;
+  background: var(--bg);
+}
+.end-msg {
+  font-family: "Hahmlet", serif;
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.end-sig {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--sage);
+  margin: 0 0 18px;
+}
+.end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ghost-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+.end-bgm {
+  font-size: 11.5px;
+  color: var(--muted);
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(20, 18, 15, 0.96);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px calc(24px + env(safe-area-inset-bottom));
+}
+.lightbox.open { display: flex; }
+.lb-top {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #F7F3EC;
+  font-size: 13.5px;
+  padding: 0 6px 12px;
+}
+.lb-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255,255,255,0.14);
+  color: #FFFFFF;
+  font-size: 20px;
+  cursor: pointer;
+}
+.lb-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+}
+.lb-img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.lb-nav {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(14px);
+  background: rgba(38, 34, 30, 0.92);
+  color: #FCFBF8;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 1300;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body class="intro-lock">
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto" autoplay></audio>
+
+<!-- Cinematic Opening Intro -->
+<div class="intro" id="intro" aria-label="오프닝 슬라이드">
+  <div class="intro-slide active"><img src="photos/g16.jpg" alt="햇살 아치 거울 웨딩 컷"></div>
+  <div class="intro-slide"><img src="photos/g12.jpg" alt="흑백 베일 웨딩 컷"></div>
+  <div class="intro-slide wide-focus"><img src="photos/g14.jpg" alt="보태니컬 아치 부케 컷"></div>
+  <div class="intro-slide"><img src="photos/hero.jpg" alt="메인 웨딩 컷"></div>
+  <div class="intro-scrim" aria-hidden="true"></div>
+  <div class="intro-top">
+    <p class="intro-date">2027 · 05 · 29</p>
+    <button class="intro-skip" type="button" id="intro-skip">건너뛰기 ›</button>
+  </div>
+  <div class="intro-caption" id="intro-caption">
+    <p class="intro-line-en" id="intro-en">Kichang &amp; Jeongyun</p>
+    <p class="intro-line-ko" id="intro-ko">우리, 결혼합니다</p>
+  </div>
+  <div class="intro-progress" aria-hidden="true">
+    <div class="intro-bar" id="intro-bar"></div>
+  </div>
+</div>
+
+<!-- Persistent BGM Toggle -->
+<button class="music-pill" type="button" id="music-toggle" aria-label="배경음악 재생 또는 정지">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="music-label">BGM</span>
+</button>
+
+<main class="folio">
+
+  <!-- 1. FULL-BLEED HERO -->
+  <header class="hero">
+    <img class="hero-photo" src="photos/hero.jpg" alt="이기창과 강정윤 웨딩 메인 사진" data-index="0">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <p class="hero-top-date">2027 · 05 · 29</p>
+    <div class="hero-copy">
+      <p class="hero-tagline">We are getting married</p>
+      <h1 class="hero-names">이기창<span class="sep">&amp;</span>강정윤</h1>
+      <p class="hero-meta">
+        2027년 5월 29일 토요일 오후 2시<br>
+        하우스오브더라움 아마리스홀
+      </p>
+    </div>
+  </header>
+
+  <!-- 2. INVITATION -->
+  <section class="band surface">
+    <div class="hairline" aria-hidden="true"></div>
+    <h2 class="heading">초대합니다</h2>
+    <p class="heading-en">Invitation</p>
+    <p class="greeting">
+      서로의 계절을 닮아 가며<br>
+      오래도록 웃고 기대며 살겠습니다.<br>
+      <br>
+      따스한 5월의 어느 날,<br>
+      소중한 분들을 모시고<br>
+      사랑의 첫 걸음을 내디디려 합니다.<br>
+      <br>
+      귀한 발걸음으로 축복해 주시면<br>
+      더없는 기쁨으로 간직하겠습니다.
+    </p>
+    <div class="family">
+      <div class="fam-row">
+        <span><span class="go">故</span>이완의 · 조은희</span>
+        <span class="rel">의 아들</span>
+        <span class="who">기창</span>
+      </div>
+      <div class="fam-row">
+        <span>강성훈 · 최은영</span>
+        <span class="rel">의 딸</span>
+        <span class="who">정윤</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DATE & COUNTDOWN -->
+  <section class="band">
+    <p class="date-big">2027. 05. 29</p>
+    <p class="date-sub">토요일 오후 2시 · 하우스오브더라움 아마리스홀</p>
+
+    <div class="cal" aria-label="2027년 5월 달력">
+      <span class="dow sun">일</span><span class="dow">월</span><span class="dow">화</span><span class="dow">수</span><span class="dow">목</span><span class="dow">금</span><span class="dow sat">토</span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span class="sat">1</span>
+      <span class="sun">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="sat">8</span>
+      <span class="sun">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="sat">15</span>
+      <span class="sun">16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="sat">22</span>
+      <span class="sun">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="hit">29</span>
+      <span class="sun">30</span><span>31</span>
+    </div>
+
+    <div class="dday-row" aria-live="polite">
+      <div class="dday-cell"><span class="dday-num" id="cd-d">--</span><span class="dday-lbl">DAYS</span></div>
+      <span class="dday-colon">:</span>
+      <div class="dday-cell"><span class="dday-num" id="cd-h">--</span><span class="dday-lbl">HOUR</span></div>
+      <span class="dday-colon">:</span>
+      <div class="dday-cell"><span class="dday-num" id="cd-m">--</span><span class="dday-lbl">MIN</span></div>
+      <span class="dday-colon">:</span>
+      <div class="dday-cell"><span class="dday-num" id="cd-s">--</span><span class="dday-lbl">SEC</span></div>
+    </div>
+    <p class="dday-caption" id="dday-text">기창, 정윤의 결혼식이 <strong>다가오고 있어요</strong></p>
+  </section>
+
+  <!-- 4. EDITORIAL LOOKBOOK GALLERY (17 PHOTOS) -->
+  <section class="gallery-wrap">
+    <div class="hairline" aria-hidden="true"></div>
+    <h2 class="heading">우리의 순간들</h2>
+    <p class="heading-en">Moments</p>
+
+    <img class="g-feature gallery-item" src="photos/g16.jpg" alt="아치 거울과 핑크 장미 부케" data-index="16">
+
+    <div class="g-pair">
+      <img class="gallery-item" src="photos/g12.jpg" alt="흑백 베일 키스" data-index="12">
+      <img class="gallery-item" src="photos/g11.jpg" alt="아치 기둥 앞 두 사람" data-index="11">
+    </div>
+
+    <img class="g-wide gallery-item" src="photos/g14.jpg" alt="보태니컬 아치 부케 건네는 순간" data-index="14">
+
+    <div class="g-pair">
+      <img class="gallery-item" src="photos/g13.jpg" alt="나란히 앉아 환하게 웃는 두 사람" data-index="13">
+      <img class="gallery-item" src="photos/g01.jpg" alt="꽃잎 속 두 사람" data-index="1">
+    </div>
+
+    <img class="g-wide gallery-item" src="photos/g15.jpg" alt="아치 아래 마주 보며 웃는 두 사람" data-index="15">
+
+    <div class="g-pair">
+      <img class="gallery-item" src="photos/g02.jpg" alt="보태니컬 정원 커플" data-index="2">
+      <img class="gallery-item" src="photos/g03.jpg" alt="신부 독사진" data-index="3">
+    </div>
+
+    <img class="g-wide gallery-item" src="photos/g10.jpg" alt="드레스 위에서 웃는 신부" data-index="10">
+
+    <div class="strip-outer" aria-label="추가 사진 슬라이드">
+      <div class="strip-card gallery-item" data-index="4"><img src="photos/g04.jpg" alt="데이지 부케 신부"></div>
+      <div class="strip-card gallery-item" data-index="5"><img src="photos/g05.jpg" alt="빨간 리본 커플"></div>
+      <div class="strip-card gallery-item" data-index="6"><img src="photos/g06.jpg" alt="반지와 사진"></div>
+      <div class="strip-card gallery-item" data-index="7"><img src="photos/g07.jpg" alt="분수대 앞 블랙 드레스"></div>
+      <div class="strip-card gallery-item" data-index="8"><img src="photos/g08.jpg" alt="촛불과 정원"></div>
+      <div class="strip-card gallery-item" data-index="9"><img src="photos/g09.jpg" alt="블랙 베일 로맨틱 컷"></div>
+    </div>
+    <p class="strip-hint">옆으로 넘기거나 사진을 눌러 17장 모두 크게 보실 수 있어요</p>
+  </section>
+
+  <!-- 5. LOCATION -->
+  <section class="band">
+    <div class="hairline" aria-hidden="true"></div>
+    <h2 class="heading">오시는 길</h2>
+    <p class="heading-en">Location</p>
+
+    <h3 class="venue-title">하우스오브더라움 아마리스홀</h3>
+    <p class="venue-addr">서울특별시 광진구 능동로 81 (더 클래식500 지하 1층)</p>
+
+    <div class="map-box">
+      <iframe class="map-frame" src="https://maps.google.com/maps?q=37.538719,127.069494&amp;z=16&amp;output=embed&amp;hl=ko" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="하우스오브더라움 위치 지도"></iframe>
+    </div>
+
+    <div class="map-links">
+      <a class="link-btn" href="https://place.map.kakao.com/435680876" target="_blank" rel="noopener noreferrer">카카오맵</a>
+      <a class="link-btn" href="https://maps.google.com/?cid=13300330986877989171&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer">구글지도</a>
+      <button class="link-btn" type="button" id="copy-addr">주소 복사</button>
+    </div>
+
+    <div class="way-list">
+      <div class="way-row">
+        <span class="way-label">지하철</span>
+        <p class="way-val">2·7호선 건대입구역 5번 출구 도보 약 2~3분</p>
+      </div>
+      <div class="way-row">
+        <span class="way-label">주차</span>
+        <p class="way-val">건물 지하주차장 최초 2시간 무료 (약 300대)</p>
+      </div>
+      <div class="way-row">
+        <span class="way-label">문의</span>
+        <p class="way-val"><a href="tel:02-6457-8100">02-6457-8100</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ACCOUNTS -->
+  <section class="band surface">
+    <div class="hairline" aria-hidden="true"></div>
+    <h2 class="heading">마음 전하실 곳</h2>
+    <p class="heading-en">Warm Wishes</p>
+
+    <div class="acc-list">
+      <div class="acc-row">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span>신랑측 계좌번호</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-panel">
+          <div class="bank-flex">
+            <div class="bank-text">
+              <strong>신한은행</strong> 110-464-779197
+              <span>예금주 이기창</span>
+            </div>
+            <button class="copy-pill" type="button" data-copy="110464779197" data-label="신랑 계좌번호">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-row">
+        <button class="acc-head" type="button" aria-expanded="false">
+          <span>신부측 계좌번호</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-panel">
+          <div class="bank-flex">
+            <div class="bank-text">
+              <strong>신한은행</strong> 110-432-098885
+              <span>예금주 강정윤</span>
+            </div>
+            <button class="copy-pill" type="button" data-copy="110432098885" data-label="신부 계좌번호">복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <p class="end-msg">바쁘신 가운데 축복해 주셔서 감사합니다.</p>
+    <p class="end-sig">KICHANG &amp; JEONGYUN</p>
+    <div class="end-actions">
+      <button class="ghost-btn" type="button" id="replay-intro">오프닝 다시 보기</button>
+    </div>
+    <p class="end-bgm">♪ 상단 BGM 버튼을 눌러 피아노 연주를 들으실 수 있어요</p>
+  </footer>
+
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lb-top">
+    <span id="lb-count">1 / 17</span>
+    <button class="lb-btn" type="button" id="lb-close" aria-label="닫기">×</button>
+  </div>
+  <div class="lb-stage">
+    <img class="lb-img" id="lb-img" src="photos/hero.jpg" alt="확대 사진">
+  </div>
+  <div class="lb-nav">
+    <button class="lb-btn" type="button" id="lb-prev" aria-label="이전 사진">‹</button>
+    <button class="lb-btn" type="button" id="lb-next" aria-label="다음 사진">›</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var photos = [
+    "photos/hero.jpg",
+    "photos/g01.jpg",
+    "photos/g02.jpg",
+    "photos/g03.jpg",
+    "photos/g04.jpg",
+    "photos/g05.jpg",
+    "photos/g06.jpg",
+    "photos/g07.jpg",
+    "photos/g08.jpg",
+    "photos/g09.jpg",
+    "photos/g10.jpg",
+    "photos/g11.jpg",
+    "photos/g12.jpg",
+    "photos/g13.jpg",
+    "photos/g14.jpg",
+    "photos/g15.jpg",
+    "photos/g16.jpg"
+  ];
+
+  // Cinematic Opening Slideshow (Silky crossfade + persistent Ken Burns scale)
+  var intro = document.getElementById("intro");
+  var introSlides = intro.querySelectorAll(".intro-slide");
+  var introBar = document.getElementById("intro-bar");
+  var introCaption = document.getElementById("intro-caption");
+  var introEn = document.getElementById("intro-en");
+  var introKo = document.getElementById("intro-ko");
+  var captions = [
+    ["Kichang & Jeongyun", "우리, 결혼합니다"],
+    ["Two Hearts, One Season", "서로의 계절을 닮아 가며"],
+    ["2027. 05. 29", "따스한 5월의 어느 날"],
+    ["We are getting married", "소중한 분들을 초대합니다"]
+  ];
+  var introTimer = null;
+  var barTimer = null;
+  var capTimer = null;
+  var leaveTimer = null;
+  var introIdx = 0;
+  var slideMs = 3400;
+  var totalMs = slideMs * introSlides.length;
+
+  function endIntro() {
+    clearInterval(introTimer);
+    clearInterval(barTimer);
+    clearTimeout(capTimer);
+    clearTimeout(leaveTimer);
+    intro.classList.add("hide");
+    document.body.classList.remove("intro-lock");
+  }
+
+  function swapCaption(idx) {
+    introCaption.classList.add("fading");
+    clearTimeout(capTimer);
+    capTimer = setTimeout(function () {
+      introEn.textContent = captions[idx][0];
+      introKo.textContent = captions[idx][1];
+      introCaption.classList.remove("fading");
+    }, 520);
+  }
+
+  function startIntro() {
+    clearInterval(introTimer);
+    clearInterval(barTimer);
+    clearTimeout(capTimer);
+    clearTimeout(leaveTimer);
+    introIdx = 0;
+    document.body.classList.add("intro-lock");
+    intro.classList.remove("hide");
+    introCaption.classList.remove("fading");
+    introBar.style.width = "0%";
+    for (var i = 0; i < introSlides.length; i++) {
+      introSlides[i].classList.remove("active", "leaving");
+    }
+    void intro.offsetWidth;
+    introSlides[0].classList.add("active");
+    introEn.textContent = captions[0][0];
+    introKo.textContent = captions[0][1];
+
+    var startAt = Date.now();
+    barTimer = setInterval(function () {
+      var pct = Math.min(100, ((Date.now() - startAt) / totalMs) * 100);
+      introBar.style.width = pct + "%";
+    }, 80);
+
+    introTimer = setInterval(function () {
+      var prev = introIdx;
+      introIdx++;
+      if (introIdx >= introSlides.length) {
+        endIntro();
+        return;
+      }
+      // Keep previous slide zooming gently while dissolving out so it never snaps back
+      introSlides[prev].classList.remove("active");
+      introSlides[prev].classList.add("leaving");
+      introSlides[introIdx].classList.remove("leaving");
+      void introSlides[introIdx].offsetWidth;
+      introSlides[introIdx].classList.add("active");
+      swapCaption(introIdx);
+      (function (oldEl) {
+        leaveTimer = setTimeout(function () {
+          oldEl.classList.remove("leaving");
+        }, 1700);
+      })(introSlides[prev]);
+    }, slideMs);
+  }
+
+  document.getElementById("intro-skip").addEventListener("click", endIntro);
+  document.getElementById("replay-intro").addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    startIntro();
+  });
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    endIntro();
+  } else {
+    startIntro();
+  }
+
+  // Toast & Copy
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+  }
+
+  function copyText(text, label) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast(ok ? (label + " 복사됐어요") : "번호나 주소를 길게 눌러 복사해 주세요");
+  }
+
+  // BGM Player (Autoplay on open + silent fallback unlock on first user interaction)
+  var bgm = document.getElementById("bgm");
+  var musicBtn = document.getElementById("music-toggle");
+  var musicLabel = document.getElementById("music-label");
+  var isPlaying = false;
+  var userPaused = false;
+
+  function syncMusicUI(playing) {
+    isPlaying = playing;
+    musicBtn.classList.toggle("playing", playing);
+    musicLabel.textContent = playing ? "ON" : "BGM";
+  }
+
+  function tryAutoPlay() {
+    if (userPaused || isPlaying) return;
+    var p = bgm.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        syncMusicUI(true);
+        removeUnlockListeners();
+      }).catch(function () {});
+    }
+  }
+
+  function onFirstInteract() {
+    if (!userPaused && !isPlaying) tryAutoPlay();
+  }
+  function removeUnlockListeners() {
+    document.removeEventListener("pointerdown", onFirstInteract, true);
+    document.removeEventListener("touchstart", onFirstInteract, true);
+    document.removeEventListener("click", onFirstInteract, true);
+  }
+  document.addEventListener("pointerdown", onFirstInteract, true);
+  document.addEventListener("touchstart", onFirstInteract, true);
+  document.addEventListener("click", onFirstInteract, true);
+  tryAutoPlay();
+
+  musicBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!isPlaying) {
+      userPaused = false;
+      var p = bgm.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () { syncMusicUI(true); removeUnlockListeners(); }).catch(function () {
+          showToast("한 번 더 눌러 음악을 재생해 주세요");
+        });
+      } else {
+        syncMusicUI(true);
+      }
+    } else {
+      userPaused = true;
+      bgm.pause();
+      syncMusicUI(false);
+    }
+  });
+  bgm.addEventListener("pause", function () { if (isPlaying) syncMusicUI(false); });
+  bgm.addEventListener("play", function () { if (!isPlaying) syncMusicUI(true); });
+
+  // Countdown
+  var target = new Date("2027-05-29T14:00:00+09:00").getTime();
+  function tick() {
+    var diff = target - Date.now();
+    var d = document.getElementById("cd-d");
+    var h = document.getElementById("cd-h");
+    var m = document.getElementById("cd-m");
+    var s = document.getElementById("cd-s");
+    var t = document.getElementById("dday-text");
+    if (diff <= 0) {
+      d.textContent = "0"; h.textContent = "00"; m.textContent = "00"; s.textContent = "00";
+      t.innerHTML = "기창, 정윤의 결혼을 <strong>축하해 주세요</strong>";
+      return;
+    }
+    d.textContent = String(Math.floor(diff / 86400000));
+    h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    s.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    t.innerHTML = "기창, 정윤의 결혼식이 <strong>D-" + Math.ceil(diff / 86400000) + "</strong> 남았습니다";
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Lightbox
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  var lbCount = document.getElementById("lb-count");
+  var curIdx = 0;
+
+  function openLb(idx) {
+    curIdx = (idx + photos.length) % photos.length;
+    lbImg.src = photos[curIdx];
+    lbCount.textContent = (curIdx + 1) + " / " + photos.length;
+    lb.classList.add("open");
+  }
+  function closeLb() { lb.classList.remove("open"); }
+
+  document.querySelector(".hero-photo").addEventListener("click", function () { openLb(0); });
+  var items = document.querySelectorAll(".gallery-item");
+  for (var i = 0; i < items.length; i++) {
+    (function (el) {
+      el.addEventListener("click", function () {
+        openLb(Number(el.getAttribute("data-index")));
+      });
+    })(items[i]);
+  }
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", function () { openLb(curIdx - 1); });
+  document.getElementById("lb-next").addEventListener("click", function () { openLb(curIdx + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+
+  // Copy buttons
+  document.getElementById("copy-addr").addEventListener("click", function () {
+    copyText("서울특별시 광진구 능동로 81", "예식장 주소가");
+  });
+  var copyBtns = document.querySelectorAll(".copy-pill");
+  for (var j = 0; j < copyBtns.length; j++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label") + "가");
+      });
+    })(copyBtns[j]);
+  }
+
+  // Accordion drawers
+  var accRows = document.querySelectorAll(".acc-row");
+  for (var k = 0; k < accRows.length; k++) {
+    (function (row) {
+      var head = row.querySelector(".acc-head");
+      head.addEventListener("click", function () {
+        var open = row.classList.toggle("open");
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })(accRows[k]);
+  }
+})();
+</script>
+</body>
+</html>
