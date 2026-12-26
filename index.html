@@ -843,6 +843,64 @@ footer.end {
   white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== RSVP POPUP ===== */
+.rsvp-fab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 18px auto 0; padding: 11px 22px; border-radius: 999px;
+  background: #222; color: #fff; border: none; font-family: inherit;
+  font-size: 13px; font-weight: 500; letter-spacing: -0.01em; cursor: pointer;
+}
+.rsvp-overlay {
+  position: fixed; inset: 0; z-index: 950;
+  background: rgba(20, 20, 20, 0.52); backdrop-filter: blur(4px);
+  display: none; align-items: flex-end; justify-content: center; padding: 0;
+}
+.rsvp-overlay.open { display: flex; }
+@media (min-width: 520px) {
+  .rsvp-overlay { align-items: center; padding: 20px; }
+  .rsvp-sheet { border-radius: 20px !important; }
+}
+.rsvp-sheet {
+  width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto;
+  background: #fff; color: #222; border-radius: 22px 22px 0 0;
+  padding: 26px 22px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.18); text-align: center;
+  animation: rsvpUp 0.28s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes rsvpUp {
+  from { transform: translateY(28px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.rsvp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.rsvp-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 0.16em; color: #888; text-transform: uppercase; }
+.rsvp-x { width: 32px; height: 32px; border-radius: 999px; border: none; background: #f3f3f3; color: #444; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.rsvp-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; color: #1a1a1a; }
+.rsvp-sub { font-size: 13px; color: #666; line-height: 1.65; margin: 0 0 18px; }
+.rsvp-meta { background: #f8f8f7; border-radius: 12px; padding: 13px 14px; font-size: 12.5px; color: #444; line-height: 1.7; margin-bottom: 18px; }
+.rsvp-btn-primary {
+  width: 100%; height: 48px; border-radius: 12px; border: none;
+  background: #222; color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+}
+.rsvp-foot-links { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding: 0 4px; }
+.rsvp-foot-link { background: none; border: none; font-family: inherit; font-size: 12px; color: #888; cursor: pointer; padding: 6px 4px; }
+.rsvp-field { text-align: left; margin-bottom: 14px; }
+.rsvp-label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 6px; }
+.rsvp-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rsvp-pills.three { grid-template-columns: 1fr 1fr 1fr; }
+.rsvp-pill {
+  height: 42px; border-radius: 10px; border: 1px solid #e2e2e0; background: #fff; color: #555;
+  font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.rsvp-pill.on { border-color: #222; background: #222; color: #fff; }
+.rsvp-input, .rsvp-select {
+  width: 100%; height: 44px; border-radius: 10px; border: 1px solid #e2e2e0; background: #fff;
+  padding: 0 12px; font-family: inherit; font-size: 14px; color: #222; box-sizing: border-box;
+}
+.rsvp-input:focus, .rsvp-select:focus { outline: none; border-color: #222; }
+.rsvp-msg { width: 100%; min-height: 68px; border-radius: 10px; border: 1px solid #e2e2e0; padding: 10px 12px; font-family: inherit; font-size: 13.5px; color: #222; box-sizing: border-box; resize: none; }
+.rsvp-done-icon { width: 44px; height: 44px; border-radius: 999px; background: #222; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; margin: 6px auto 12px; }
+
 </style>
 </head>
 <body class="intro-lock">
@@ -1085,7 +1143,9 @@ footer.end {
       <button class="ghost-btn" type="button" id="replay-intro">오프닝 다시 보기</button>
     </div>
     <p class="end-bgm">♪ 상단 BGM 버튼으로 피아노 연주를 켜거나 끌 수 있어요</p>
-  </footer>
+  
+  <div style="text-align:center; margin: 4px 0 18px;"><button type="button" class="rsvp-fab" id="rsvp-open-btn">참석 여부 전달하기</button></div>
+</footer>
 
 </main>
 
@@ -1105,6 +1165,85 @@ footer.end {
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- RSVP Popup -->
+<div class="rsvp-overlay" id="rsvp-overlay" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+  <div class="rsvp-sheet">
+    <div class="rsvp-top">
+      <span class="rsvp-eyebrow">RSVP · 참석 여부</span>
+      <button type="button" class="rsvp-x" id="rsvp-close" aria-label="닫기">×</button>
+    </div>
+
+    <div id="rsvp-step-intro">
+      <h2 class="rsvp-title" id="rsvp-title">참석 여부를 알려 주세요</h2>
+      <p class="rsvp-sub">소중한 발걸음을 미리 헤아려<br>정성껏 모시고 싶습니다.</p>
+      <div class="rsvp-meta">
+        <strong>2027년 5월 29일 토요일 오후 2시</strong><br>
+        하우스오브더라움 아마리스홀<br>
+        식사 13:30–15:30 · 주차 2시간 무료
+      </div>
+      <button type="button" class="rsvp-btn-primary" id="rsvp-go-form">참석 의사 전달하기</button>
+      <div class="rsvp-foot-links">
+        <button type="button" class="rsvp-foot-link" id="rsvp-hide-today">오늘 하루 보지 않기</button>
+        <button type="button" class="rsvp-foot-link" id="rsvp-dismiss">닫기</button>
+      </div>
+    </div>
+
+    <form id="rsvp-step-form" style="display:none;">
+      <div class="rsvp-field">
+        <span class="rsvp-label">어느 측 하객이신가요?</span>
+        <div class="rsvp-pills" id="rsvp-side">
+          <button type="button" class="rsvp-pill on" data-val="신랑측">신랑측 (이기창)</button>
+          <button type="button" class="rsvp-pill" data-val="신부측">신부측 (강정윤)</button>
+        </div>
+      </div>
+      <div class="rsvp-field">
+        <span class="rsvp-label">참석 여부</span>
+        <div class="rsvp-pills" id="rsvp-attend">
+          <button type="button" class="rsvp-pill on" data-val="참석">참석할게요</button>
+          <button type="button" class="rsvp-pill" data-val="불참">마음으로 축복해요</button>
+        </div>
+      </div>
+      <div class="rsvp-field">
+        <label class="rsvp-label" for="rsvp-name">성함 *</label>
+        <input type="text" class="rsvp-input" id="rsvp-name" placeholder="예: 홍길동" required maxlength="30">
+      </div>
+      <div id="rsvp-attend-extra">
+        <div class="rsvp-field">
+          <label class="rsvp-label" for="rsvp-count">동행 인원 (본인 포함)</label>
+          <select class="rsvp-select" id="rsvp-count">
+            <option value="1">1명 (본인만)</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5+">5명 이상</option>
+          </select>
+        </div>
+        <div class="rsvp-field">
+          <span class="rsvp-label">식사 여부</span>
+          <div class="rsvp-pills three" id="rsvp-meal">
+            <button type="button" class="rsvp-pill on" data-val="식사함">식사함</button>
+            <button type="button" class="rsvp-pill" data-val="식사 안 함">식사 안 함</button>
+            <button type="button" class="rsvp-pill" data-val="미정">미정</button>
+          </div>
+        </div>
+      </div>
+      <div class="rsvp-field">
+        <label class="rsvp-label" for="rsvp-note">전하고 싶은 말씀 (선택)</label>
+        <textarea class="rsvp-msg" id="rsvp-note" placeholder="축하의 말이나 전달할 내용을 남겨 주세요" maxlength="120"></textarea>
+      </div>
+      <button type="submit" class="rsvp-btn-primary">전달하기</button>
+    </form>
+
+    <div id="rsvp-step-done" style="display:none; padding: 10px 0 4px;">
+      <div class="rsvp-done-icon">✓</div>
+      <h2 class="rsvp-title">감사합니다</h2>
+      <p class="rsvp-sub" id="rsvp-done-text">참석 의사가 잘 전달되었습니다.</p>
+      <button type="button" class="rsvp-btn-primary" id="rsvp-done-close">청첩장 보기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1150,6 +1289,7 @@ footer.end {
     clearInterval(introTimer); clearInterval(barTimer);
     clearTimeout(capTimer); clearTimeout(leaveTimer);
     intro.classList.add("hide");
+    maybeShowRsvpAfterIntro();
     document.body.classList.remove("intro-lock");
   }
   function swapCaption(idx) {
@@ -1353,6 +1493,103 @@ footer.end {
       });
     })(accRows[k]);
   }
+
+  // ===== RSVP POPUP LOGIC =====
+  var rsvpOverlay = document.getElementById("rsvp-overlay");
+  var rsvpIntro = document.getElementById("rsvp-step-intro");
+  var rsvpForm = document.getElementById("rsvp-step-form");
+  var rsvpDone = document.getElementById("rsvp-step-done");
+  var rsvpExtra = document.getElementById("rsvp-attend-extra");
+  var rsvpState = { side: "신랑측", attend: "참석", meal: "식사함" };
+  var rsvpShownOnce = false;
+
+  function openRsvp(toForm) {
+    if (!rsvpOverlay) return;
+    rsvpIntro.style.display = toForm ? "none" : "block";
+    rsvpForm.style.display = toForm ? "block" : "none";
+    rsvpDone.style.display = "none";
+    rsvpOverlay.classList.add("open");
+  }
+  function closeRsvp() {
+    if (!rsvpOverlay) return;
+    rsvpOverlay.classList.remove("open");
+  }
+  function maybeShowRsvpAfterIntro() {
+    if (rsvpShownOnce) return;
+    rsvpShownOnce = true;
+    try {
+      var hideUntil = Number(localStorage.getItem("rsvp_hide_until") || "0");
+      if (hideUntil && Date.now() < hideUntil) return;
+    } catch (e) {}
+    setTimeout(function () { openRsvp(false); }, 450);
+  }
+  function bindPills(groupId, key, onChange) {
+    var grp = document.getElementById(groupId);
+    if (!grp) return;
+    var btns = grp.querySelectorAll(".rsvp-pill");
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          for (var j = 0; j < btns.length; j++) btns[j].classList.remove("on");
+          btn.classList.add("on");
+          rsvpState[key] = btn.getAttribute("data-val");
+          if (onChange) onChange(rsvpState[key]);
+        });
+      })(btns[i]);
+    }
+  }
+  bindPills("rsvp-side", "side");
+  bindPills("rsvp-attend", "attend", function (val) {
+    if (rsvpExtra) rsvpExtra.style.display = (val === "참석") ? "block" : "none";
+  });
+  bindPills("rsvp-meal", "meal");
+
+  var btnGoForm = document.getElementById("rsvp-go-form");
+  if (btnGoForm) btnGoForm.addEventListener("click", function () { openRsvp(true); });
+  var btnClose = document.getElementById("rsvp-close");
+  if (btnClose) btnClose.addEventListener("click", closeRsvp);
+  var btnDismiss = document.getElementById("rsvp-dismiss");
+  if (btnDismiss) btnDismiss.addEventListener("click", closeRsvp);
+  var btnDoneClose = document.getElementById("rsvp-done-close");
+  if (btnDoneClose) btnDoneClose.addEventListener("click", closeRsvp);
+  var btnHideToday = document.getElementById("rsvp-hide-today");
+  if (btnHideToday) btnHideToday.addEventListener("click", function () {
+    try { localStorage.setItem("rsvp_hide_until", String(Date.now() + 24 * 60 * 60 * 1000)); } catch (e) {}
+    closeRsvp();
+    showToast("오늘 하루 동안 팝업을 숨겼어요");
+  });
+  if (rsvpOverlay) {
+    rsvpOverlay.addEventListener("click", function (e) { if (e.target === rsvpOverlay) closeRsvp(); });
+  }
+  if (rsvpForm) {
+    rsvpForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nameEl = document.getElementById("rsvp-name");
+      var name = (nameEl.value || "").trim();
+      if (!name) { nameEl.focus(); return; }
+      var count = document.getElementById("rsvp-count").value;
+      var note = (document.getElementById("rsvp-note").value || "").trim();
+      var rec = {
+        side: rsvpState.side,
+        attend: rsvpState.attend,
+        name: name,
+        count: rsvpState.attend === "참석" ? count : "0",
+        meal: rsvpState.attend === "참석" ? rsvpState.meal : "해당없음",
+        note: note,
+        at: new Date().toISOString()
+      };
+      try { localStorage.setItem("rsvp_" + Date.now(), JSON.stringify(rec)); } catch (err) {}
+      var doneText = document.getElementById("rsvp-done-text");
+      if (doneText) {
+        doneText.textContent = name + "님(" + rec.side + ")의 " + (rec.attend === "참석" ? "참석 의사(" + rec.count + "명 · " + rec.meal + ")" : "따뜻한 마음") + "가 저장되었습니다.";
+      }
+      rsvpForm.style.display = "none";
+      rsvpDone.style.display = "block";
+    });
+  }
+  var fabBtn = document.getElementById("rsvp-open-btn");
+  if (fabBtn) fabBtn.addEventListener("click", function () { openRsvp(true); });
+
 })();
 </script>
 </body>
