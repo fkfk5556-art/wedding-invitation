@@ -164,9 +164,22 @@ body.intro-lock {
   position: absolute;
   left: 24px;
   right: 24px;
-  bottom: calc(56px + env(safe-area-inset-bottom));
+  bottom: calc(64px + env(safe-area-inset-bottom));
   text-align: center;
   color: #FCFBF8;
+  z-index: 2;
+  pointer-events: none;
+}
+.intro-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(38px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(252, 251, 248, 0.72);
+  margin: 0;
   z-index: 2;
   pointer-events: none;
 }
@@ -499,7 +512,31 @@ section.band.surface {
 }
 .dday-caption strong { color: var(--ink); font-weight: 600; }
 
-/* ---------- Editorial Lookbook Gallery ---------- */
+.cal-save-btn {
+  appearance: none;
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--sage);
+  background: transparent;
+  color: var(--sage);
+  font-family: "Pretendard Variable", "Pretendard", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cal-save-btn:active { background: rgba(79, 99, 71, 0.08); }
+
+.acc-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: -12px auto 26px;
+  line-height: 1.6;
+}
 .gallery-wrap {
   padding: 64px 20px;
   background: var(--surface);
@@ -602,7 +639,7 @@ section.band.surface {
 }
 .map-links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin-bottom: 28px;
 }
@@ -847,11 +884,10 @@ footer.end {
 
 <audio id="bgm" src="bgm.mp3" loop preload="auto" autoplay></audio>
 
-<!-- Cinematic Opening Intro -->
+<!-- Cinematic Opening Intro (3 slides, ~7.2s) -->
 <div class="intro" id="intro" aria-label="오프닝 슬라이드">
   <div class="intro-slide active"><img src="photos/g16.jpg" alt="햇살 아치 거울 웨딩 컷"></div>
   <div class="intro-slide"><img src="photos/g12.jpg" alt="흑백 베일 웨딩 컷"></div>
-  <div class="intro-slide wide-focus"><img src="photos/g14.jpg" alt="보태니컬 아치 부케 컷"></div>
   <div class="intro-slide"><img src="photos/hero.jpg" alt="메인 웨딩 컷"></div>
   <div class="intro-scrim" aria-hidden="true"></div>
   <div class="intro-top">
@@ -862,6 +898,7 @@ footer.end {
     <p class="intro-line-en" id="intro-en">Kichang &amp; Jeongyun</p>
     <p class="intro-line-ko" id="intro-ko">우리, 결혼합니다</p>
   </div>
+  <p class="intro-hint">화면을 터치하면 바로 열려요</p>
   <div class="intro-progress" aria-hidden="true">
     <div class="intro-bar" id="intro-bar"></div>
   </div>
@@ -945,6 +982,7 @@ footer.end {
       <div class="dday-cell"><span class="dday-num" id="cd-s">--</span><span class="dday-lbl">SEC</span></div>
     </div>
     <p class="dday-caption" id="dday-text">기창, 정윤의 결혼식이 <strong>다가오고 있어요</strong></p>
+    <button class="cal-save-btn" type="button" id="save-ics">캘린더에 일정 저장</button>
   </section>
 
   <!-- 4. EDITORIAL LOOKBOOK GALLERY (17 PHOTOS) -->
@@ -1001,6 +1039,7 @@ footer.end {
     </div>
 
     <div class="map-links">
+      <a class="link-btn" href="https://map.naver.com/p/search/%ED%95%98%EC%9A%B0%EC%8A%A4%EC%98%A4%EB%B8%8C%EB%8D%94%EB%9D%BC%EC%9B%80" target="_blank" rel="noopener noreferrer">네이버지도</a>
       <a class="link-btn" href="https://place.map.kakao.com/435680876" target="_blank" rel="noopener noreferrer">카카오맵</a>
       <a class="link-btn" href="https://maps.google.com/?cid=13300330986877989171&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer">구글지도</a>
       <button class="link-btn" type="button" id="copy-addr">주소 복사</button>
@@ -1027,6 +1066,7 @@ footer.end {
     <div class="hairline" aria-hidden="true"></div>
     <h2 class="heading">마음 전하실 곳</h2>
     <p class="heading-en">Warm Wishes</p>
+    <p class="acc-note">전해 주시는 따뜻한 마음만으로도 충분히 감사합니다.</p>
 
     <div class="acc-list">
       <div class="acc-row">
@@ -1067,6 +1107,7 @@ footer.end {
     <p class="end-msg">바쁘신 가운데 축복해 주셔서 감사합니다.</p>
     <p class="end-sig">KICHANG &amp; JEONGYUN</p>
     <div class="end-actions">
+      <button class="ghost-btn" type="button" id="copy-link">청첩장 주소 복사</button>
       <button class="ghost-btn" type="button" id="replay-intro">오프닝 다시 보기</button>
     </div>
     <p class="end-bgm">♪ 상단 BGM 버튼을 눌러 피아노 연주를 들으실 수 있어요</p>
@@ -1122,7 +1163,6 @@ footer.end {
   var introKo = document.getElementById("intro-ko");
   var captions = [
     ["Kichang & Jeongyun", "우리, 결혼합니다"],
-    ["Two Hearts, One Season", "서로의 계절을 닮아 가며"],
     ["2027. 05. 29", "따스한 5월의 어느 날"],
     ["We are getting married", "소중한 분들을 초대합니다"]
   ];
@@ -1131,7 +1171,7 @@ footer.end {
   var capTimer = null;
   var leaveTimer = null;
   var introIdx = 0;
-  var slideMs = 3400;
+  var slideMs = 2400;
   var totalMs = slideMs * introSlides.length;
 
   function endIntro() {
@@ -1199,7 +1239,11 @@ footer.end {
     }, slideMs);
   }
 
-  document.getElementById("intro-skip").addEventListener("click", endIntro);
+  document.getElementById("intro-skip").addEventListener("click", function (e) {
+    e.stopPropagation();
+    endIntro();
+  });
+  intro.addEventListener("click", endIntro);
   document.getElementById("replay-intro").addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
     startIntro();
@@ -1348,6 +1392,36 @@ footer.end {
   // Copy buttons
   document.getElementById("copy-addr").addEventListener("click", function () {
     copyText("서울특별시 광진구 능동로 81", "예식장 주소가");
+  });
+  document.getElementById("copy-link").addEventListener("click", function () {
+    copyText("https://fkfk5556-art.github.io/wedding-invitation/", "청첩장 주소가");
+  });
+  document.getElementById("save-ics").addEventListener("click", function () {
+    var ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Kichang & Jeongyun//Wedding//KO",
+      "BEGIN:VEVENT",
+      "UID:wedding-20270529@kichang-jeongyun",
+      "DTSTAMP:20261226T130000Z",
+      "DTSTART;TZID=Asia/Seoul:20270529T140000",
+      "DTEND;TZID=Asia/Seoul:20270529T160000",
+      "SUMMARY:이기창 ♥ 강정윤 결혼식",
+      "LOCATION:하우스오브더라움 아마리스홀 (서울특별시 광진구 능동로 81)",
+      "DESCRIPTION:2027년 5월 29일 토요일 오후 2시 · 하우스오브더라움 아마리스홀",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "kichang-jeongyun-wedding.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("캘린더 일정 파일을 저장했어요");
   });
   var copyBtns = document.querySelectorAll(".copy-pill");
   for (var j = 0; j < copyBtns.length; j++) {
